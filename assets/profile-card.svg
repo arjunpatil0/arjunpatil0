@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="230" viewBox="0 0 880 230" role="img" aria-labelledby="t">
+  <title id="t">Arjun (arjunpatil0). GPU scheduling and LLM inference. governor: 17.5 tokens per second with 4 ms of GPU time free per frame.</title>
+  <defs>
+    <radialGradient id="a" cx="0.12" cy="0.1" r="0.7">
+      <stop offset="0" stop-color="#2f6f5e" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#2f6f5e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="b" cx="0.95" cy="1" r="0.6">
+      <stop offset="0" stop-color="#3b4f9a" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#3b4f9a" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, "SF Mono", Consolas, monospace; }
+    </style>
+  </defs>
+
+  <rect width="880" height="230" rx="16" fill="#0b0f14"/>
+  <rect width="880" height="230" rx="16" fill="url(#a)"/>
+  <rect width="880" height="230" rx="16" fill="url(#b)"/>
+  <rect x="0.5" y="0.5" width="879" height="229" rx="15.5" fill="none" stroke="#ffffff" stroke-opacity="0.09"/>
+
+  <!-- identity -->
+  <text x="44" y="62" class="mono" font-size="12" fill="#7d8590">arjunpatil0</text>
+  <text x="44" y="108" font-size="44" font-weight="700" fill="#f0f3f6" letter-spacing="-1">Arjun</text>
+  <text x="44" y="137" font-size="15" fill="#9aa4af">GPU scheduling and LLM inference.</text>
+  <text x="44" y="158" font-size="15" fill="#9aa4af">Final-year B.E., AI &amp; ML.</text>
+
+  <g font-size="11.5" fill="#c3cad2">
+    <rect x="44"  y="180" width="58"  height="24" rx="12" fill="#ffffff" fill-opacity="0.07"/>
+    <text x="73"  y="196" text-anchor="middle">CUDA</text>
+    <rect x="110" y="180" width="64"  height="24" rx="12" fill="#ffffff" fill-opacity="0.07"/>
+    <text x="142" y="196" text-anchor="middle">Python</text>
+    <rect x="182" y="180" width="86"  height="24" rx="12" fill="#ffffff" fill-opacity="0.07"/>
+    <text x="225" y="196" text-anchor="middle">TypeScript</text>
+    <rect x="276" y="180" width="80"  height="24" rx="12" fill="#ffffff" fill-opacity="0.07"/>
+    <text x="316" y="196" text-anchor="middle">Azure</text>
+  </g>
+
+  <!-- divider -->
+  <line x1="520" y1="44" x2="520" y2="186" stroke="#ffffff" stroke-opacity="0.1"/>
+
+  <!-- one number -->
+  <text x="556" y="62" class="mono" font-size="12" fill="#7d8590">governor</text>
+  <text x="554" y="124" font-size="60" font-weight="700" fill="#7ee787" letter-spacing="-2">17.5</text>
+  <text x="672" y="124" font-size="18" fill="#9aa4af">tok/s</text>
+  <text x="556" y="152" font-size="13" fill="#c3cad2">Llama-3.2-3B with 4 ms of GPU time</text>
+  <text x="556" y="171" font-size="13" fill="#c3cad2">free per frame. Whole-token gating: 0.</text>
+  <text x="556" y="196" font-size="11.5" fill="#7d8590">RTX 4070 Laptop, 60 fps CUDA foreground</text>
+</svg>
