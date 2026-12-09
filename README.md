@@ -9,12 +9,21 @@
 
 ## The evidence
 
-| Project | Claim | Check it yourself |
-|---|---|---|
-| [**governor**](https://github.com/arjunpatil0/governor) | Letting a local LLM decode inside the gaps of a 60 fps GPU app: with 4 ms free per frame, a 14-group pausable gate produced **17.5 tok/s** where whole-token gating produced **0**, adding +0.28 pp late frames (inside the ±0.3 pp noise band). With 9.7 ms free it reached **48.2 tok/s** against 21.9. | README tables are generated from logged data by `tools/readme_numbers.py`, and `--check` fails if they drift. Method and limits: [`docs/V2_SPRINT4_LOW_SLACK.md`](https://github.com/arjunpatil0/governor/blob/master/docs/V2_SPRINT4_LOW_SLACK.md) |
-| [**adaptive GPU chunking v2**](https://github.com/arjunpatil0/variance-aware-adaptive-gpu-chunking-v2) | My hypothesis was wrong, and the study says so. Variance-adaptive chunking was **slower** than a static large batch in all three variable-workload experiments (11,823 ms vs 2,757 ms on the variance ramp), at 20 repetitions and p = 0.0001. Reversing the policy recovered most of the loss, which points at kernel-launch overhead as the cause. | Pre-registered criteria (p &lt; 0.05 *and* ≥ 5% effect) and raw results in [`experiments/variance_adaptive_v2`](https://github.com/arjunpatil0/variance-aware-adaptive-gpu-chunking-v2/tree/main/experiments/variance_adaptive_v2) |
-| [**predictive-maintenance-iot**](https://github.com/arjunpatil0/predictive-maintenance-iot) | A serverless pipeline: simulated machines → IoT Hub → Azure Functions (failure-probability and remaining-useful-life models) → Cosmos DB → REST API and React dashboard. | Architecture and run steps in the README; model code in [`ml-model/`](https://github.com/arjunpatil0/predictive-maintenance-iot/tree/main/ml-model). No accuracy figure is claimed because none has been measured on real data. |
-| [**bedrock**](https://github.com/arjunpatil0/bedrock) | A Claude Code skill that finds what a claim or plan really rests on, tags each support by type, and names the cheapest check. | A worked example is in [`skills/bedrock/references`](https://github.com/arjunpatil0/bedrock/tree/main/skills/bedrock/references) |
+**[governor](https://github.com/arjunpatil0/governor)**: let a local LLM decode inside the gaps of a 60 fps GPU app.
+- With 4 ms free per frame, a 14-group pausable gate produced **17.5 tok/s** where whole-token gating produced **0**, adding +0.28 pp late frames (inside the ±0.3 pp noise band).
+- With 9.7 ms free: **48.2 tok/s** against 21.9.
+- Verify: README tables are generated from logged data by `tools/readme_numbers.py`, and `--check` fails if they drift. Method: [`docs/V2_SPRINT4_LOW_SLACK.md`](https://github.com/arjunpatil0/governor/blob/master/docs/V2_SPRINT4_LOW_SLACK.md)
+
+**[adaptive GPU chunking v2](https://github.com/arjunpatil0/variance-aware-adaptive-gpu-chunking-v2)**: my hypothesis was wrong, and the study says so.
+- Variance-adaptive chunking was **slower** than a static large batch in all three variable workloads (11,823 ms vs 2,757 ms on the variance ramp), 20 reps, p = 0.0001.
+- Reversing the policy recovered most of the loss, which points at kernel-launch overhead.
+- Verify: pre-registered criteria (p &lt; 0.05 *and* ≥ 5% effect) and raw results in [`experiments/variance_adaptive_v2`](https://github.com/arjunpatil0/variance-aware-adaptive-gpu-chunking-v2/tree/main/experiments/variance_adaptive_v2)
+
+**[predictive-maintenance-iot](https://github.com/arjunpatil0/predictive-maintenance-iot)**: simulated machines → IoT Hub → Azure Functions (failure-probability and remaining-useful-life models) → Cosmos DB → REST API and React dashboard.
+- No accuracy figure is claimed, because none has been measured on real data.
+- Verify: model code in [`ml-model/`](https://github.com/arjunpatil0/predictive-maintenance-iot/tree/main/ml-model)
+
+**[bedrock](https://github.com/arjunpatil0/bedrock)**: a Claude Code skill that finds what a claim or plan really rests on, tags each support by type, and names the cheapest check. Worked example in [`skills/bedrock/references`](https://github.com/arjunpatil0/bedrock/tree/main/skills/bedrock/references).
 
 > **Stated limits.** governor's results come from one machine (RTX 4070 Laptop, Windows 11), a synthetic CUDA foreground rather than a game, and 2–3 repetitions per cell. Each repo lists its own preconditions, and I'd rather you read those than take a headline on trust.
 
