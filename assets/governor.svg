@@ -1,39 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="196" viewBox="0 0 880 196" role="img" aria-labelledby="t">
-  <title id="t">Schematic: a whole-token gate cannot fit a token in the free gap, while a 14-group gate fits small decode pieces into it.</title>
-  <defs>
-    <radialGradient id="a" cx="0.1" cy="0.0" r="0.9"><stop offset="0" stop-color="#2f6f5e" stop-opacity="0.38"/><stop offset="1" stop-color="#2f6f5e" stop-opacity="0"/></radialGradient>
-    <style>
-      text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
-      .mono { font-family: ui-monospace, "SF Mono", Consolas, monospace; }
-      @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
-      @keyframes p00 { 0%,28.5% { opacity:.08 } 29.3%,100% { opacity:1 } }
- .p00 { animation: p00 7.0s linear infinite; }
-@keyframes p01 { 0%,32.3% { opacity:.08 } 33.1%,100% { opacity:1 } }
- .p01 { animation: p01 7.0s linear infinite; }
-@keyframes p10 { 0%,61.8% { opacity:.08 } 62.6%,100% { opacity:1 } }
- .p10 { animation: p10 7.0s linear infinite; }
-@keyframes p11 { 0%,65.6% { opacity:.08 } 66.4%,100% { opacity:1 } }
- .p11 { animation: p11 7.0s linear infinite; }
-@keyframes p20 { 0%,95.1% { opacity:.08 } 95.9%,100% { opacity:1 } }
- .p20 { animation: p20 7.0s linear infinite; }
-@keyframes p21 { 0%,98.9% { opacity:.08 } 99.7%,100% { opacity:1 } }
- .p21 { animation: p21 7.0s linear infinite; }
-
-  .head { animation: sweep 7.0s linear infinite; }
-  @keyframes sweep { from { transform: translateX(0); } to { transform: translateX(686px); } }
-
-    </style>
-  </defs>
-  <rect width="880" height="196" rx="16" fill="#0b0f14"/>
-  <rect width="880" height="196" rx="16" fill="url(#a)"/>
-  <rect x="0.5" y="0.5" width="879" height="195" rx="15.5" fill="none" stroke="#fff" stroke-opacity="0.09"/>
-  <text x="44" y="42" class="mono" font-size="12" fill="#7d8590">governor / three 60 fps frames, 4 ms free in each</text>
-<text x="44" y="82" font-size="12" fill="#c3cad2">whole-token gate</text><text x="44" y="98" font-size="11.5" fill="#7d8590" class="mono">0 tok/s</text><rect x="150.0" y="70" width="171.8" height="30" rx="4" fill="#2b3440"/><rect x="324.8" y="70" width="52.9" height="30" rx="4" fill="none" stroke="#7d8590" stroke-opacity=".55" stroke-dasharray="3 3"/><rect x="378.7" y="70" width="171.8" height="30" rx="4" fill="#2b3440"/><rect x="553.5" y="70" width="52.9" height="30" rx="4" fill="none" stroke="#7d8590" stroke-opacity=".55" stroke-dasharray="3 3"/><rect x="607.3" y="70" width="171.8" height="30" rx="4" fill="#2b3440"/><rect x="782.1" y="70" width="52.9" height="30" rx="4" fill="none" stroke="#7d8590" stroke-opacity=".55" stroke-dasharray="3 3"/><text x="44" y="124" font-size="12" fill="#c3cad2">14-group gate</text><text x="44" y="140" font-size="11.5" fill="#7ee787" class="mono">17.5 tok/s</text><rect x="150.0" y="112" width="171.8" height="30" rx="4" fill="#2b3440"/><rect class="p00" x="326.8" y="112" width="24" height="30" rx="3" fill="#7ee787"/><rect class="p01" x="352.8" y="112" width="24" height="30" rx="3" fill="#7ee787"/><rect x="378.7" y="112" width="171.8" height="30" rx="4" fill="#2b3440"/><rect class="p10" x="555.5" y="112" width="24" height="30" rx="3" fill="#7ee787"/><rect class="p11" x="581.5" y="112" width="24" height="30" rx="3" fill="#7ee787"/><rect x="607.3" y="112" width="171.8" height="30" rx="4" fill="#2b3440"/><rect class="p20" x="784.1" y="112" width="24" height="30" rx="3" fill="#7ee787"/><rect class="p21" x="810.1" y="112" width="24" height="30" rx="3" fill="#7ee787"/>
-  <rect class="head" x="150" y="60" width="2" height="94" fill="#fff" fill-opacity=".55"/>
-  <g font-size="11" fill="#7d8590">
-    <rect x="150" y="168" width="10" height="10" rx="2" fill="#2b3440"/><text x="166" y="177">app frame</text>
-    <rect x="240" y="168" width="10" height="10" rx="2" fill="none" stroke="#7d8590" stroke-dasharray="2 2"/><text x="256" y="177">free GPU time, shorter than one token</text>
-    <rect x="490" y="168" width="10" height="10" rx="2" fill="#7ee787"/><text x="506" y="177">decode piece, about 1.8 ms</text>
-    <text x="836" y="177" text-anchor="end">schematic, not to scale</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="200" viewBox="0 0 880 200" role="img" aria-labelledby="t d">
+<title id="t">Governor: decode pieces fitting into free GPU time</title><desc id="d">Schematic. With 4 ms free per frame, a whole-token gate cannot fit a token in the gap and generates 0 tokens per second. A 14-group gate fits small decode pieces and generates 17.5 tokens per second.</desc>
+<defs><filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="46"/></filter>
+<filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+<clipPath id="cl"><rect width="880" height="200" rx="18"/></clipPath>
+<linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".25" stop-color="#fff" stop-opacity=".02"/></linearGradient>
+<linearGradient id="ph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eead4" stop-opacity="0"/><stop offset=".5" stop-color="#5eead4"/><stop offset="1" stop-color="#5eead4" stop-opacity="0"/></linearGradient>
+<style>text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}.mono{font-family:ui-monospace,"SF Mono",Consolas,monospace}@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+.a1{animation:a1 24s ease-in-out infinite alternate}.a2{animation:a2 28s ease-in-out infinite alternate}
+@keyframes a1{to{transform:translate(120px,20px)}}@keyframes a2{to{transform:translate(-140px,-12px)}}
+.rise{animation:rise .6s cubic-bezier(.22,1,.36,1) both}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes c00{0%,28.5%{opacity:0}29.3%,100%{opacity:1}}.c00{animation:c00 7.0s linear infinite}@keyframes c01{0%,32.3%{opacity:0}33.1%,100%{opacity:1}}.c01{animation:c01 7.0s linear infinite}@keyframes c10{0%,61.8%{opacity:0}62.6%,100%{opacity:1}}.c10{animation:c10 7.0s linear infinite}@keyframes c11{0%,65.6%{opacity:0}66.4%,100%{opacity:1}}.c11{animation:c11 7.0s linear infinite}@keyframes c20{0%,95.1%{opacity:0}95.9%,100%{opacity:1}}.c20{animation:c20 7.0s linear infinite}@keyframes c21{0%,98.9%{opacity:0}99.7%,100%{opacity:1}}.c21{animation:c21 7.0s linear infinite}.head{animation:sw 7.0s linear infinite}@keyframes sw{from{transform:translateX(0)}to{transform:translateX(686px)}}</style></defs>
+<rect width="880" height="200" rx="18" fill="#0b0d17"/>
+<g clip-path="url(#cl)"><g filter="url(#bl)"><ellipse class="a1" cx="200" cy="20" rx="240" ry="90" fill="#2dd4bf" fill-opacity="0.3"/><ellipse class="a2" cx="700" cy="200" rx="260" ry="90" fill="#6366f1" fill-opacity="0.38"/></g></g>
+<rect width="880" height="200" rx="18" fill="url(#hl)"/><rect x=".5" y=".5" width="879" height="199" rx="17.5" fill="none" stroke="#fff" stroke-opacity=".14"/>
+<text class="mono" x="44" y="38" font-size="12" fill="#aab2c8">governor · three 60 fps frames, 4 ms free in each</text><text x="44" y="79" font-size="12.5" fill="#d4d9e6">whole-token gate</text><text class="mono" x="44" y="95" font-size="12" fill="#8b93ab">0 tok/s</text><rect x="150.0" y="66" width="171.8" height="30" rx="6" fill="#fff" fill-opacity=".10"/><rect x="324.8" y="66" width="52.9" height="30" rx="6" fill="none" stroke="#fff" stroke-opacity=".24"/><rect x="378.7" y="66" width="171.8" height="30" rx="6" fill="#fff" fill-opacity=".10"/><rect x="553.5" y="66" width="52.9" height="30" rx="6" fill="none" stroke="#fff" stroke-opacity=".24"/><rect x="607.3" y="66" width="171.8" height="30" rx="6" fill="#fff" fill-opacity=".10"/><rect x="782.1" y="66" width="52.9" height="30" rx="6" fill="none" stroke="#fff" stroke-opacity=".24"/><text x="44" y="121" font-size="12.5" fill="#d4d9e6">14-group gate</text><text class="mono" x="44" y="137" font-size="12" fill="#8b93ab">17.5 tok/s</text><rect x="150.0" y="108" width="171.8" height="30" rx="6" fill="#fff" fill-opacity=".10"/><g class="c00"><rect x="326.8" y="108" width="24" height="30" rx="5" fill="#2dd4bf" filter="url(#gl)" opacity=".7"/><rect x="326.8" y="108" width="24" height="30" rx="5" fill="#5eead4"/></g><g class="c01"><rect x="352.8" y="108" width="24" height="30" rx="5" fill="#2dd4bf" filter="url(#gl)" opacity=".7"/><rect x="352.8" y="108" width="24" height="30" rx="5" fill="#5eead4"/></g><rect x="378.7" y="108" width="171.8" height="30" rx="6" fill="#fff" fill-opacity=".10"/><g class="c10"><rect x="555.5" y="108" width="24" height="30" rx="5" fill="#2dd4bf" filter="url(#gl)" opacity=".7"/><rect x="555.5" y="108" width="24" height="30" rx="5" fill="#5eead4"/></g><g class="c11"><rect x="581.5" y="108" width="24" height="30" rx="5" fill="#2dd4bf" filter="url(#gl)" opacity=".7"/><rect x="581.5" y="108" width="24" height="30" rx="5" fill="#5eead4"/></g><rect x="607.3" y="108" width="171.8" height="30" rx="6" fill="#fff" fill-opacity=".10"/><g class="c20"><rect x="784.1" y="108" width="24" height="30" rx="5" fill="#2dd4bf" filter="url(#gl)" opacity=".7"/><rect x="784.1" y="108" width="24" height="30" rx="5" fill="#5eead4"/></g><g class="c21"><rect x="810.1" y="108" width="24" height="30" rx="5" fill="#2dd4bf" filter="url(#gl)" opacity=".7"/><rect x="810.1" y="108" width="24" height="30" rx="5" fill="#5eead4"/></g>
+<rect class="head" x="150" y="52" width="2" height="96" fill="url(#ph)"/>
+<g font-size="12" fill="#aab2c8"><rect x="150" y="168" width="10" height="10" rx="3" fill="#fff" fill-opacity=".10"/><text x="166" y="177">app frame</text><rect x="250" y="168" width="10" height="10" rx="3" fill="none" stroke="#fff" stroke-opacity=".3"/><text x="266" y="177">free time, shorter than a token</text><rect x="520" y="168" width="10" height="10" rx="3" fill="#5eead4"/><text x="536" y="177">decode piece, about 1.8 ms</text><text x="836" y="190" text-anchor="end" fill="#8b93ab">schematic, not to scale</text></g>
 </svg>
