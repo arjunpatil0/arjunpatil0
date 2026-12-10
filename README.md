@@ -8,6 +8,8 @@ I'm a final-year engineering student studying AI and ML. Most of what I build si
 
 ### governor
 
+<img src="assets/governor.svg" alt="Schematic: a whole-token gate cannot fit a token in the free gap, while a 14-group gate fits small decode pieces into it." width="880">
+
 Shares one laptop GPU between a 60 fps CUDA app and a local LLM by pausing llama.cpp decode between layer groups. When only 4 ms of GPU time is free per frame, a gate that waits for a whole token generates nothing, while the 14-group gate generates 17.5 tok/s on Llama-3.2-3B. The extra late frames it causes (+0.28 pp) are inside the measurement noise. The tables in the README are produced from the logged data by a script that fails when they disagree with it.
 
 This is one machine, a synthetic foreground instead of a game, and 2 to 3 repetitions per cell. The repo lists the other preconditions.
@@ -16,17 +18,23 @@ This is one machine, a synthetic foreground instead of a game, and 2 to 3 repeti
 
 ### Adaptive GPU chunking
 
-A test of whether adaptive chunk sizes speed up irregular CUDA workloads. They didn't. On the workload where variance ramps up, the adaptive scheduler took 11,823 ms against 2,757 ms for one large static batch (20 repetitions, p = 0.0001). Each kernel launch has a fixed cost on this setup, and shrinking batches means more launches. Reversing the policy got most of the time back. The pass criteria were written down before the runs, and the adaptive scheduler failed them.
+<img src="assets/chunking.svg" alt="Bar chart: adaptive chunking took 11,823 ms, static matched 7,670 ms, inverted adaptive 4,951 ms, one large static batch 2,757 ms." width="880">
+
+A test of whether adaptive chunk sizes speed up irregular CUDA workloads. They didn't. On the workload where variance ramps up, the adaptive scheduler took 11,823 ms against 2,757 ms for one large static batch. Each kernel launch has a fixed cost on this setup, and shrinking batches means more launches. Reversing the policy got most of the time back. The pass criteria were written down before the runs, and the adaptive scheduler failed them.
 
 [Repo](https://github.com/arjunpatil0/variance-aware-adaptive-gpu-chunking-v2) · [Experiments](https://github.com/arjunpatil0/variance-aware-adaptive-gpu-chunking-v2/tree/main/experiments/variance_adaptive_v2)
 
 ### predictive-maintenance-iot
 
-A small Azure pipeline for machine health. A simulator sends temperature, vibration and RPM readings through IoT Hub. Azure Functions score each reading with a 30-day failure-risk model and a remaining-useful-life model, and the results go to Cosmos DB, where a REST API and a React dashboard read them. The data is synthetic, so I don't report an accuracy figure.
+<img src="assets/pipeline.svg" alt="Pipeline: simulator, IoT Hub, Azure Functions with failure-risk and remaining-life models, Cosmos DB, then a REST API and React dashboard." width="880">
+
+A small Azure pipeline for machine health. A simulator sends temperature, vibration and RPM readings through IoT Hub. Azure Functions score each reading with a 30-day failure-risk model and a remaining-useful-life model, and the results go to Cosmos DB, where a REST API and a React dashboard read them.
 
 [Repo](https://github.com/arjunpatil0/predictive-maintenance-iot)
 
 ### bedrock
+
+<img src="assets/bedrock.svg" alt="Example: bedrock walks 'build the tool' down to three assumptions and flags 'people want it' as the weakest, with a cheap check." width="880">
 
 A Claude Code skill I wrote. You give it a claim or a decision and it asks what would have to be true, one level at a time, until it reaches something it can't justify further. Then it lists the weakest assumptions and the cheapest way to test each.
 
