@@ -1,23 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="230" viewBox="0 0 880 230" role="img" aria-labelledby="t d">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="240" viewBox="0 0 880 240" role="img" aria-labelledby="t d" style="--h:240px">
 <title id="t">Arjun (arjunpatil0)</title><desc id="d">GPU scheduling and LLM inference. governor: 17.5 tokens per second with 4 ms of GPU time free per frame, against 0 for whole-token gating.</desc>
-<defs><filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="46"/></filter>
-<filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
-<clipPath id="cl"><rect width="880" height="230" rx="18"/></clipPath>
-<linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".25" stop-color="#fff" stop-opacity=".02"/></linearGradient>
-<linearGradient id="ph" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5eead4" stop-opacity="0"/><stop offset=".5" stop-color="#5eead4"/><stop offset="1" stop-color="#5eead4" stop-opacity="0"/></linearGradient>
-<style>text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}.mono{font-family:ui-monospace,"SF Mono",Consolas,monospace}@media (prefers-reduced-motion: reduce){*{animation:none!important}}
-.a1{animation:a1 24s ease-in-out infinite alternate}.a2{animation:a2 28s ease-in-out infinite alternate}
-@keyframes a1{to{transform:translate(120px,20px)}}@keyframes a2{to{transform:translate(-140px,-12px)}}
-.rise{animation:rise .6s cubic-bezier(.22,1,.36,1) both}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-.d1{animation-delay:0.07s}.d2{animation-delay:0.14s}.d3{animation-delay:0.21s}.d4{animation-delay:0.28s}.d5{animation-delay:0.35s}.d6{animation-delay:0.42s}.d7{animation-delay:0.49s}.d8{animation-delay:0.56s}.d9{animation-delay:0.63s}</style></defs>
-<rect width="880" height="230" rx="18" fill="#0b0d17"/>
-<g clip-path="url(#cl)"><g filter="url(#bl)"><ellipse class="a1" cx="170" cy="30" rx="230" ry="100" fill="#2dd4bf" fill-opacity="0.34"/><ellipse class="a2" cx="720" cy="230" rx="260" ry="110" fill="#6366f1" fill-opacity="0.42"/></g></g>
-<rect width="880" height="230" rx="18" fill="url(#hl)"/><rect x=".5" y=".5" width="879" height="229" rx="17.5" fill="none" stroke="#fff" stroke-opacity=".14"/>
-<g class="rise d1"><circle cx="76" cy="86" r="32" fill="#fff" fill-opacity=".06" stroke="#fff" stroke-opacity=".25"/><text x="76" y="97" text-anchor="middle" font-size="30" font-weight="700" fill="#fff">A</text></g>
-<g class="rise d2"><text x="126" y="80" font-size="34" font-weight="700" fill="#fff" letter-spacing="-.5">Arjun</text><text class="mono" x="127" y="102" font-size="12" fill="#aab2c8">@arjunpatil0</text></g>
-<g class="rise d3"><text x="44" y="146" font-size="15" fill="#d4d9e6">Building GPU schedulers and LLM inference.</text></g>
-<g class="rise d4"><rect x="44" y="176" width="58" height="26" rx="13" fill="none" stroke="#fff" stroke-opacity=".18"/><text x="73.0" y="193" text-anchor="middle" font-size="12" fill="#d4d9e6">CUDA</text></g><g class="rise d5"><rect x="110" y="176" width="64" height="26" rx="13" fill="none" stroke="#fff" stroke-opacity=".18"/><text x="142.0" y="193" text-anchor="middle" font-size="12" fill="#d4d9e6">Python</text></g><g class="rise d6"><rect x="182" y="176" width="86" height="26" rx="13" fill="none" stroke="#fff" stroke-opacity=".18"/><text x="225.0" y="193" text-anchor="middle" font-size="12" fill="#d4d9e6">TypeScript</text></g><g class="rise d4"><rect x="276" y="176" width="66" height="26" rx="13" fill="none" stroke="#fff" stroke-opacity=".18"/><text x="309.0" y="193" text-anchor="middle" font-size="12" fill="#d4d9e6">Azure</text></g>
-<g class="rise d4"><text x="620" y="62" font-size="11" letter-spacing="1.6" fill="#aab2c8">GOVERNOR · TOKENS PER SECOND</text></g>
-<g class="rise d5"><text x="618" y="132" font-size="72" font-weight="700" fill="#fff" letter-spacing="-3">17.5</text></g>
-<g class="rise d6"><text x="620" y="160" font-size="13" fill="#d4d9e6">at 4 ms free per frame.</text><text x="620" y="180" font-size="13" fill="#8b93ab">Whole-token gating: 0.</text></g>
+<defs><clipPath id="cp"><path d="M0,16 L16,0 H880 V224 L864,240 H0 Z"/></clipPath>
+<filter id="gw" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.5"/></filter>
+<pattern id="sl" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.4" fill="#fff" fill-opacity=".045"/></pattern>
+<pattern id="gr" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#05d9e8" stroke-opacity=".06"/></pattern>
+<linearGradient id="sb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05d9e8" stop-opacity="0"/><stop offset=".5" stop-color="#05d9e8" stop-opacity=".10"/><stop offset="1" stop-color="#05d9e8" stop-opacity="0"/></linearGradient>
+<style>text{font-family:"Bahnschrift","Arial Narrow","Roboto Condensed","Segoe UI",Helvetica,Arial,sans-serif;text-transform:uppercase}.mono{font-family:ui-monospace,"SF Mono",Consolas,monospace}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}.gl{display:none}}
+.rise{animation:rise .35s cubic-bezier(.22,1,.36,1) both}@keyframes rise{from{opacity:0;transform:translateX(-10px)}to{opacity:1;transform:none}}
+.scan{animation:scan 6s linear infinite}@keyframes scan{from{transform:translateY(-40px)}to{transform:translateY(var(--h))}}
+.g1{animation:g1 7s steps(1) infinite}.g2{animation:g2 7s steps(1) infinite}
+@keyframes g1{0%,90%,100%{opacity:0}91%{opacity:.9;transform:translate(-3px,1px)}93%{opacity:.9;transform:translate(2px,-1px)}95%{opacity:0}97%{opacity:.8;transform:translate(-2px,0)}98%{opacity:0}}
+@keyframes g2{0%,90%,100%{opacity:0}91%{opacity:.9;transform:translate(3px,-1px)}93%{opacity:.9;transform:translate(-2px,1px)}95%{opacity:0}97%{opacity:.8;transform:translate(2px,0)}98%{opacity:0}}
+.d1{animation-delay:0.06s}.d2{animation-delay:0.12s}.d3{animation-delay:0.18s}.d4{animation-delay:0.24s}.d5{animation-delay:0.30s}.d6{animation-delay:0.36s}.d7{animation-delay:0.42s}.d8{animation-delay:0.48s}.d9{animation-delay:0.54s}</style></defs>
+<path d="M0,16 L16,0 H880 V224 L864,240 H0 Z" fill="#0b0712"/>
+<g clip-path="url(#cp)"><rect width="880" height="240" fill="url(#gr)"/>
+<ellipse cx="820" cy="0" rx="300" ry="120" fill="#ff2a6d" fill-opacity=".10" filter="url(#gw)"/><ellipse cx="60" cy="240" rx="280" ry="100" fill="#05d9e8" fill-opacity=".08" filter="url(#gw)"/>
+<g class="rise d1"><text class="gl g1" x="40" y="126" font-size="84" font-weight="800" font-style="italic"  fill="#05d9e8">ARJUN</text><text class="gl g2" x="40" y="126" font-size="84" font-weight="800" font-style="italic"  fill="#ff2a6d">ARJUN</text><text x="40" y="126" font-size="84" font-weight="800" font-style="italic"  fill="#ece7f5">ARJUN</text></g>
+<g class="rise d2"><text x="42" y="156" font-size="16" font-weight="700" fill="#05d9e8" letter-spacing="2">GPU SCHEDULING // LLM INFERENCE</text>
+<text x="42" y="178" font-size="13" fill="#9a8cb5" letter-spacing="2">FINAL-YEAR B.E. // AI &amp; ML</text></g>
+<g class="rise d4"><polygon points="50,196 112,196 104,220 42,220" fill="none" stroke="#fcee0a" stroke-opacity=".7"/><text class="mono" x="77.0" y="212" text-anchor="middle" font-size="12" fill="#fcee0a" letter-spacing="1">CUDA</text></g><g class="rise d5"><polygon points="120,196 196,196 188,220 112,220" fill="none" stroke="#fcee0a" stroke-opacity=".7"/><text class="mono" x="154.0" y="212" text-anchor="middle" font-size="12" fill="#fcee0a" letter-spacing="1">PYTHON</text></g><g class="rise d6"><polygon points="204,196 308,196 300,220 196,220" fill="none" stroke="#fcee0a" stroke-opacity=".7"/><text class="mono" x="252.0" y="212" text-anchor="middle" font-size="12" fill="#fcee0a" letter-spacing="1">TYPESCRIPT</text></g><g class="rise d7"><polygon points="316,196 384,196 376,220 308,220" fill="none" stroke="#fcee0a" stroke-opacity=".7"/><text class="mono" x="346.0" y="212" text-anchor="middle" font-size="12" fill="#fcee0a" letter-spacing="1">AZURE</text></g>
+<line x1="560" y1="44" x2="560" y2="214" stroke="#05d9e8" stroke-opacity=".4" stroke-dasharray="3 5"/>
+<g class="rise d3"><text class="mono" x="590" y="58" font-size="12" fill="#05d9e8" letter-spacing="2">GOVERNOR // DECODE</text></g>
+<g class="rise d4"><text class="gl g1" x="588" y="138" font-size="100" font-weight="800" font-style="italic"  fill="#05d9e8">17.5</text><text class="gl g2" x="588" y="138" font-size="100" font-weight="800" font-style="italic"  fill="#ff2a6d">17.5</text><text x="588" y="138" font-size="100" font-weight="800" font-style="italic"  fill="#fcee0a">17.5</text><text x="760" y="138" font-size="22" font-weight="700" fill="#ece7f5" letter-spacing="2">TOK/S</text></g>
+<g class="rise d5"><text x="590" y="166" font-size="14" font-weight="700" fill="#ece7f5" letter-spacing="1.5">4 MS FREE PER FRAME</text><text x="590" y="188" font-size="13" fill="#ff2a6d" letter-spacing="1.5">WHOLE-TOKEN GATING: 0</text></g>
+<g class="rise d6"><rect x="590" y="204" width="2" height="12" fill="#9a8cb5" fill-opacity=".7"/><rect x="595" y="204" width="3" height="12" fill="#9a8cb5" fill-opacity=".7"/><rect x="601" y="204" width="1" height="12" fill="#9a8cb5" fill-opacity=".7"/><rect x="606" y="204" width="3" height="12" fill="#9a8cb5" fill-opacity=".7"/><rect x="612" y="204" width="2" height="12" fill="#9a8cb5" fill-opacity=".7"/><rect x="617" y="204" width="1" height="12" fill="#9a8cb5" fill-opacity=".7"/><rect x="623" y="204" width="2" height="12" fill="#9a8cb5" fill-opacity=".7"/><rect x="628" y="204" width="1" height="12" fill="#9a8cb5" fill-opacity=".7"/><rect x="633" y="204" width="1" height="12" fill="#9a8cb5" fill-opacity=".7"/><rect x="639" y="204" width="2" height="12" fill="#9a8cb5" fill-opacity=".7"/><rect x="644" y="204" width="2" height="12" fill="#9a8cb5" fill-opacity=".7"/><rect x="649" y="204" width="1" height="12" fill="#9a8cb5" fill-opacity=".7"/><text class="mono" x="700" y="214" font-size="11" fill="#9a8cb5">@ARJUNPATIL0</text></g>
+<rect width="880" height="240" fill="url(#sl)"/><rect class="scan" width="880" height="40" fill="url(#sb)"/></g>
+<path d="M1,17 L17,1 H879 V223 L863,239 H1 Z" fill="none" stroke="#fcee0a" stroke-width="2"/>
+<path d="M820,239 H863 L879,223" fill="none" stroke="#ff2a6d" stroke-width="3"/>
+<rect x="30" y="1" width="126" height="20" fill="#fcee0a"/><text class="mono" x="40" y="15" font-size="11.5" font-weight="700" fill="#000" letter-spacing="1.5">// ARJUN.SYS</text>
 </svg>
