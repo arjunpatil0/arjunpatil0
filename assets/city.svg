@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" role="img" aria-labelledby="t d">
-<title id="t">Contribution city: 514 contributions in the last year</title>
-<desc id="d">Isometric skyline of the last year of GitHub contributions, 514 on 26 active days. Each day is a building, taller for more contributions, with weeks running left to right.</desc>
+<title id="t">Contribution city: 530 contributions in the last year</title>
+<desc id="d">Isometric skyline of the last year of GitHub contributions, 530 on 26 active days. Each day is a building, taller for more contributions, with weeks running left to right.</desc>
 <defs><filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="46"/></filter>
 <clipPath id="cl"><rect width="880" height="400" rx="18"/></clipPath>
 <linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".25" stop-color="#fff" stop-opacity=".02"/></linearGradient>
@@ -12,7 +12,7 @@
 <rect width="880" height="400" rx="18" fill="#0b0d17"/>
 <g clip-path="url(#cl)"><g filter="url(#bl)"><ellipse class="a1" cx="170" cy="40" rx="240" ry="100" fill="#2dd4bf" fill-opacity=".26"/><ellipse class="a2" cx="740" cy="400" rx="270" ry="120" fill="#6366f1" fill-opacity=".34"/></g></g>
 <rect width="880" height="400" rx="18" fill="url(#hl)"/><rect x=".5" y=".5" width="879" height="399" rx="17.5" fill="none" stroke="#fff" stroke-opacity=".14"/>
-<text class="mono" x="44" y="42" font-size="12" fill="#aab2c8">514 contributions in the last year, 26 active days</text>
+<text class="mono" x="44" y="42" font-size="12" fill="#aab2c8">530 contributions in the last year, 26 active days</text>
 <g transform="translate(86.8,75.6) scale(1.0977)">
 <polygon points="0.0,-1.5 10.4,1.1 5.2,8.3 -5.2,5.7" fill="#1a1e30"/>
 <polygon points="-6.5,7.5 3.9,10.1 -1.3,17.3 -11.7,14.7" fill="#1a1e30"/>
@@ -335,7 +335,7 @@
 <g class="r" style="animation-delay:0.90s;transform-origin:570.7px 180.8px"><polygon points="560.3,113.9 570.7,116.5 570.7,180.8 560.3,178.2" fill="#5eead4"/><polygon points="575.9,109.3 570.7,116.5 570.7,180.8 575.9,173.6" fill="#2dd4bf"/><polygon points="565.5,106.7 575.9,109.3 570.7,116.5 560.3,113.9" fill="#99f6e4"/></g>
 <g class="r" style="animation-delay:0.90s;transform-origin:564.2px 189.8px"><polygon points="553.8,109.2 564.2,111.8 564.2,189.8 553.8,187.2" fill="#5eead4"/><polygon points="569.4,104.6 564.2,111.8 564.2,189.8 569.4,182.6" fill="#2dd4bf"/><polygon points="559.0,102.0 569.4,104.6 564.2,111.8 553.8,109.2" fill="#99f6e4"/></g>
 <g class="r" style="animation-delay:0.90s;transform-origin:557.7px 198.8px"><polygon points="547.3,159.9 557.7,162.5 557.7,198.8 547.3,196.2" fill="#1fa896"/><polygon points="562.9,155.3 557.7,162.5 557.7,198.8 562.9,191.6" fill="#17806f"/><polygon points="552.5,152.7 562.9,155.3 557.7,162.5 547.3,159.9" fill="#2dd4bf"/></g>
-<g class="r" style="animation-delay:0.90s;transform-origin:551.2px 207.8px"><polygon points="540.8,180.3 551.2,182.8 551.2,207.8 540.8,205.2" fill="#0f8f82"/><polygon points="556.4,175.6 551.2,182.8 551.2,207.8 556.4,200.6" fill="#0b6c62"/><polygon points="546.0,173.1 556.4,175.6 551.2,182.8 540.8,180.3" fill="#14b8a6"/></g>
+<g class="r" style="animation-delay:0.90s;transform-origin:551.2px 207.8px"><polygon points="540.8,180.3 551.2,182.8 551.2,207.8 540.8,205.2" fill="#0b5a54"/><polygon points="556.4,175.6 551.2,182.8 551.2,207.8 556.4,200.6" fill="#083f3b"/><polygon points="546.0,173.1 556.4,175.6 551.2,182.8 540.8,180.3" fill="#0f766e"/></g>
 <g class="r" style="animation-delay:0.92s;transform-origin:603.2px 157.0px"><polygon points="592.8,134.4 603.2,137.0 603.2,157.0 592.8,154.4" fill="#0b5a54"/><polygon points="608.4,129.8 603.2,137.0 603.2,157.0 608.4,149.8" fill="#083f3b"/><polygon points="598.0,127.2 608.4,129.8 603.2,137.0 592.8,134.4" fill="#0f766e"/></g>
 <g class="r" style="animation-delay:0.92s;transform-origin:596.7px 166.0px"><polygon points="586.3,150.3 596.7,152.9 596.7,166.0 586.3,163.4" fill="#0b5a54"/><polygon points="601.9,145.7 596.7,152.9 596.7,166.0 601.9,158.8" fill="#083f3b"/><polygon points="591.5,143.1 601.9,145.7 596.7,152.9 586.3,150.3" fill="#0f766e"/></g>
 <g class="r" style="animation-delay:0.92s;transform-origin:590.2px 175.0px"><polygon points="579.8,154.4 590.2,156.9 590.2,175.0 579.8,172.4" fill="#0b5a54"/><polygon points="595.4,149.7 590.2,156.9 590.2,175.0 595.4,167.8" fill="#083f3b"/><polygon points="585.0,147.2 595.4,149.7 590.2,156.9 579.8,154.4" fill="#0f766e"/></g>
@@ -382,7 +382,7 @@
 <polygon points="669.5,173.9 679.9,176.5 674.7,183.7 664.3,181.1" fill="#1a1e30"/>
 <g class="r" style="animation-delay:1.04s;transform-origin:668.2px 194.2px"><polygon points="657.8,178.5 668.2,181.1 668.2,194.2 657.8,191.6" fill="#0b5a54"/><polygon points="673.4,173.9 668.2,181.1 668.2,194.2 673.4,187.0" fill="#083f3b"/><polygon points="663.0,171.3 673.4,173.9 668.2,181.1 657.8,178.5" fill="#0f766e"/></g>
 <g class="r" style="animation-delay:1.04s;transform-origin:661.7px 203.2px"><polygon points="651.3,178.8 661.7,181.4 661.7,203.2 651.3,200.6" fill="#0b5a54"/><polygon points="666.9,174.2 661.7,181.4 661.7,203.2 666.9,196.0" fill="#083f3b"/><polygon points="656.5,171.6 666.9,174.2 661.7,181.4 651.3,178.8" fill="#0f766e"/></g>
-<g class="r" style="animation-delay:1.04s;transform-origin:655.2px 212.2px"><polygon points="644.8,166.7 655.2,169.2 655.2,212.2 644.8,209.6" fill="#5eead4"/><polygon points="660.4,162.0 655.2,169.2 655.2,212.2 660.4,205.0" fill="#2dd4bf"/><polygon points="650.0,159.5 660.4,162.0 655.2,169.2 644.8,166.7" fill="#99f6e4"/></g>
+<g class="r" style="animation-delay:1.04s;transform-origin:655.2px 212.2px"><polygon points="644.8,159.4 655.2,162.0 655.2,212.2 644.8,209.6" fill="#5eead4"/><polygon points="660.4,154.8 655.2,162.0 655.2,212.2 660.4,205.0" fill="#2dd4bf"/><polygon points="650.0,152.2 660.4,154.8 655.2,162.0 644.8,159.4" fill="#99f6e4"/></g>
 <text class="mono" x="-50.1" y="69.3" font-size="10.9" fill="#8b93ab">Dec</text><text class="mono" x="1.9" y="82.1" font-size="10.9" fill="#8b93ab">Jan</text><text class="mono" x="53.9" y="94.9" font-size="10.9" fill="#8b93ab">Feb</text><text class="mono" x="105.9" y="107.7" font-size="10.9" fill="#8b93ab">Mar</text><text class="mono" x="170.9" y="123.7" font-size="10.9" fill="#8b93ab">Apr</text><text class="mono" x="222.9" y="136.5" font-size="10.9" fill="#8b93ab">May</text><text class="mono" x="287.9" y="152.5" font-size="10.9" fill="#8b93ab">Jun</text><text class="mono" x="339.9" y="165.3" font-size="10.9" fill="#8b93ab">Jul</text><text class="mono" x="391.9" y="178.1" font-size="10.9" fill="#8b93ab">Aug</text><text class="mono" x="456.9" y="194.1" font-size="10.9" fill="#8b93ab">Sep</text><text class="mono" x="508.9" y="206.9" font-size="10.9" fill="#8b93ab">Oct</text><text class="mono" x="561.0" y="219.7" font-size="10.9" fill="#8b93ab">Nov</text><text class="mono" x="626.0" y="235.7" font-size="10.9" fill="#8b93ab">Dec</text>
 </g>
 <text class="mono" x="44" y="376" font-size="12" fill="#8b93ab">updated 2026-12-10</text>
