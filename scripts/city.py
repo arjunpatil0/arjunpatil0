@@ -8,12 +8,12 @@ LOGIN = os.environ.get("GITHUB_LOGIN", "arjunpatil0")
 TOKEN = os.environ["GITHUB_TOKEN"]
 OUT = sys.argv[1] if len(sys.argv) > 1 else "assets/city.svg"
 
-BG, INK, MUTED = "#0b0d17", "#ffffff", "#8b93ab"
-TEAL2, IND = "#2dd4bf", "#6366f1"
-EMPTY = "#1a1e30"
+BG, INK, MUTED = "#0b0712", "#ece7f5", "#9a8cb5"
+Y, M, C = "#fcee0a", "#ff2a6d", "#05d9e8"
+EMPTY = "#1b1230"
 # contribution levels 1..4: (top, front, right)
-RAMP = {1: ("#0f766e", "#0b5a54", "#083f3b"), 2: ("#14b8a6", "#0f8f82", "#0b6c62"),
-        3: ("#2dd4bf", "#1fa896", "#17806f"), 4: ("#99f6e4", "#5eead4", "#2dd4bf")}
+RAMP = {1: ("#5b2a86", "#431f65", "#2f1648"), 2: ("#ff2a6d", "#c41f55", "#8f1840"),
+        3: ("#05d9e8", "#04a8b4", "#037e87"), 4: ("#fcee0a", "#c9bd08", "#968c06")}
 LEVEL = {"FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
 
 QUERY = """query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{
@@ -66,7 +66,7 @@ for ci in range(len(weeks)):
         xs += [P(ci, ri)[0], P(ci, ri, 0, 1, 1)[0]]; ys.append(P(ci, ri, 0, 1, 1)[1])
 ys += tops
 minx, maxx, miny, maxy = min(xs), max(xs), min(ys), max(ys)
-W, PADX, TOP, BOT = 880, 44, 74, 70
+W, PADX, TOP, BOT = 880, 44, 84, 70
 scale = (W - 2 * PADX) / (maxx - minx)
 H = int((maxy - miny) * scale + TOP + BOT)
 tx, ty = PADX - minx * scale, TOP - miny * scale
@@ -85,27 +85,32 @@ active = sum(1 for c in counts if c)
 swatch = [EMPTY] + [RAMP[i][0] for i in (1, 2, 3, 4)]
 legend = "".join(f'<rect x="{736+i*14}" y="{H-34}" width="10" height="10" rx="2" fill="{c}"/>' for i, c in enumerate(swatch))
 
-svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t d">
+cut = 16
+chamf = lambda w, h, c, i=0: f"M{i},{i+c} L{i+c},{i} H{w-i} V{h-i-c} L{w-i-c},{h-i} H{i} Z"
+svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="t d" style="--h:{H}px">
 <title id="t">Contribution city: {total} contributions in the last year</title>
 <desc id="d">Isometric skyline of the last year of GitHub contributions, {total} on {active} active days. Each day is a building, taller for more contributions, with weeks running left to right.</desc>
-<defs><filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="46"/></filter>
-<clipPath id="cl"><rect width="{W}" height="{H}" rx="18"/></clipPath>
-<linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".25" stop-color="#fff" stop-opacity=".02"/></linearGradient>
-<style>text{{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}}.mono{{font-family:ui-monospace,"SF Mono",Consolas,monospace}}
-@media (prefers-reduced-motion: reduce){{*{{animation:none!important}}}}
-.a1{{animation:a1 24s ease-in-out infinite alternate}}.a2{{animation:a2 28s ease-in-out infinite alternate}}
-@keyframes a1{{to{{transform:translate(120px,20px)}}}}@keyframes a2{{to{{transform:translate(-140px,-12px)}}}}
-.r{{animation:rise .6s cubic-bezier(.22,1,.36,1) both}}@keyframes rise{{from{{transform:scaleY(0)}}to{{transform:scaleY(1)}}}}</style></defs>
-<rect width="{W}" height="{H}" rx="18" fill="{BG}"/>
-<g clip-path="url(#cl)"><g filter="url(#bl)"><ellipse class="a1" cx="170" cy="40" rx="240" ry="100" fill="{TEAL2}" fill-opacity=".26"/><ellipse class="a2" cx="740" cy="{H}" rx="270" ry="120" fill="{IND}" fill-opacity=".34"/></g></g>
-<rect width="{W}" height="{H}" rx="18" fill="url(#hl)"/><rect x=".5" y=".5" width="{W-1}" height="{H-1}" rx="17.5" fill="none" stroke="#fff" stroke-opacity=".14"/>
-<text class="mono" x="44" y="42" font-size="12" fill="#aab2c8">{total} contributions in the last year, {active} active days</text>
+<defs><clipPath id="cp"><path d="{chamf(W,H,cut)}"/></clipPath><filter id="gw" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="40"/></filter>
+<pattern id="sl" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.4" fill="#fff" fill-opacity=".045"/></pattern>
+<pattern id="gr" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="{C}" stroke-opacity=".06"/></pattern>
+<linearGradient id="sb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{C}" stop-opacity="0"/><stop offset=".5" stop-color="{C}" stop-opacity=".10"/><stop offset="1" stop-color="{C}" stop-opacity="0"/></linearGradient>
+<style>text{{font-family:"Bahnschrift","Arial Narrow","Roboto Condensed","Segoe UI",Helvetica,Arial,sans-serif;text-transform:uppercase}}.mono{{font-family:ui-monospace,"SF Mono",Consolas,monospace}}
+@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}}}
+.r{{animation:rise .6s cubic-bezier(.22,1,.36,1) both}}@keyframes rise{{from{{transform:scaleY(0)}}to{{transform:scaleY(1)}}}}
+.scan{{animation:scan 6s linear infinite}}@keyframes scan{{from{{transform:translateY(-40px)}}to{{transform:translateY(var(--h))}}}}</style></defs>
+<path d="{chamf(W,H,cut)}" fill="{BG}"/>
+<g clip-path="url(#cp)"><rect width="{W}" height="{H}" fill="url(#gr)"/>
+<ellipse cx="{W-60}" cy="0" rx="300" ry="120" fill="{M}" fill-opacity=".10" filter="url(#gw)"/><ellipse cx="60" cy="{H}" rx="280" ry="100" fill="{C}" fill-opacity=".08" filter="url(#gw)"/>
+<text class="mono" x="44" y="58" font-size="12" fill="{C}" letter-spacing="1.5">{total} CONTRIBUTIONS IN THE LAST YEAR // {active} ACTIVE DAYS</text>
 <g transform="translate({tx:.1f},{ty:.1f}) scale({scale:.4f})">
 {chr(10).join(s for _, s in items)}
 {months}
 </g>
-<text class="mono" x="44" y="{H-24}" font-size="12" fill="{MUTED}">updated {today}</text>
-<text x="726" y="{H-24}" text-anchor="end" font-size="12" fill="{MUTED}">fewer</text>{legend}<text x="812" y="{H-24}" font-size="12" fill="{MUTED}">more</text>
+<text class="mono" x="44" y="{H-24}" font-size="12" fill="{MUTED}">UPDATED {today}</text>
+<text x="726" y="{H-24}" text-anchor="end" font-size="12" fill="{MUTED}">FEWER</text>{legend}<text x="812" y="{H-24}" font-size="12" fill="{MUTED}">MORE</text>
+<rect width="{W}" height="{H}" fill="url(#sl)"/><rect class="scan" width="{W}" height="40" fill="url(#sb)"/></g>
+<path d="{chamf(W,H,cut,1)}" fill="none" stroke="{Y}" stroke-width="2"/><path d="M{W-60},{H-1} H{W-cut-1} L{W-1},{H-cut-1}" fill="none" stroke="{M}" stroke-width="3"/>
+<rect x="30" y="1" width="170" height="20" fill="{Y}"/><text class="mono" x="40" y="15" font-size="11.5" font-weight="700" fill="#000" letter-spacing="1.5">// CONTRIB.CITY</text>
 </svg>
 '''
 os.makedirs(os.path.dirname(OUT) or ".", exist_ok=True)
