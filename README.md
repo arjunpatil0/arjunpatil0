@@ -45,3 +45,7 @@ A Claude Code skill I wrote. You give it a claim or a decision and it asks what 
 <img src="assets/city.svg" alt="An isometric city built from my contribution calendar: each day of the last year is a building, taller for more contributions." width="880">
 
 Each building is one day of the last year, and taller means more contributions. It's drawn straight from my GitHub contribution calendar by [a short script](scripts/city.py) in this repo, so it reflects what happened and not a picture I made by hand.
+
+## Currently
+
+Writing up my first paper, on reproducible LLM inference on CPUs. Details after submission.
