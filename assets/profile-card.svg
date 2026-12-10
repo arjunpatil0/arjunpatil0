@@ -1,28 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="216" viewBox="0 0 880 216" role="img" aria-labelledby="t d">
-  <title id="t">Arjun (arjunpatil0)</title>
-  <desc id="d">GPU scheduling and LLM inference. governor: 17.5 tokens per second with 4 ms of GPU time free per frame, against 0 for whole-token gating.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="230" viewBox="0 0 880 230" role="img" aria-labelledby="t">
+  <title id="t">Arjun (arjunpatil0). GPU scheduling and LLM inference. governor: 17.5 tokens per second with 4 ms of GPU time free per frame.</title>
   <defs>
+    <radialGradient id="g1" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#2f6f5e" stop-opacity="0.55"/><stop offset="1" stop-color="#2f6f5e" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g2" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#3b4f9a" stop-opacity="0.40"/><stop offset="1" stop-color="#3b4f9a" stop-opacity="0"/></radialGradient>
+    <clipPath id="c"><rect width="880" height="230" rx="16"/></clipPath>
+    <radialGradient id="a"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
     <style>
       text { font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
       .mono { font-family: ui-monospace, "SF Mono", Consolas, monospace; }
       @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
-      .rise { animation: rise 0.35s cubic-bezier(.22,1,.36,1) both; }
-      @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } } .d1 { animation-delay: 0.06s } .d2 { animation-delay: 0.12s } .d3 { animation-delay: 0.18s } .d4 { animation-delay: 0.24s } .d5 { animation-delay: 0.30s } .d6 { animation-delay: 0.36s } .d7 { animation-delay: 0.42s } .d8 { animation-delay: 0.48s }
+      
+  .rise { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .d1 { animation-delay: .05s } .d2 { animation-delay: .2s } .d3 { animation-delay: .35s } .d4 { animation-delay: .5s }
+  .d5 { animation-delay: .65s } .d6 { animation-delay: .8s } .d7 { animation-delay: 1.0s }
+  .drift1 { animation: d1 18s ease-in-out infinite alternate; }
+  .drift2 { animation: d2 22s ease-in-out infinite alternate; }
+  @keyframes d1 { from { transform: translate(0,0); } to { transform: translate(70px,26px); } }
+  @keyframes d2 { from { transform: translate(0,0); } to { transform: translate(-90px,-20px); } }
+  .pulse { animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+
     </style>
   </defs>
-  <rect width="880" height="216" rx="12" fill="#191919"/>
-  <rect x="0.5" y="0.5" width="879" height="215" rx="11.5" fill="none" stroke="#383838"/>
-
-  <g class="rise d1"><text x="44" y="60" class="mono" font-size="12" fill="#9c9c9c">arjunpatil0</text></g>
-  <g class="rise d2"><text x="44" y="106" font-size="44" font-weight="700" fill="#efefef" letter-spacing="-1">Arjun</text></g>
-  <g class="rise d3"><text x="44" y="136" font-size="15" fill="#9c9c9c">GPU scheduling and LLM inference.</text>
-  <text x="44" y="157" font-size="15" fill="#9c9c9c">Final-year B.E., AI &amp; ML.</text></g>
-  <g class="rise d4"><text x="44" y="190" font-size="12" fill="#9c9c9c">CUDA  ·  Python  ·  TypeScript  ·  Azure</text></g>
-  <line x1="520" y1="40" x2="520" y2="180" stroke="#383838"/>
-  <g class="rise d4"><rect x="556" y="49" width="9" height="9" rx="2" fill="#338ced"/><text x="573" y="58" class="mono" font-size="12" fill="#9c9c9c">governor</text></g>
-  <g class="rise d5"><text x="554" y="122" font-size="60" font-weight="700" fill="#efefef" letter-spacing="-2">17.5</text>
-  <text x="672" y="122" font-size="18" fill="#9c9c9c">tok/s</text></g>
-  <g class="rise d6"><text x="556" y="150" font-size="13" fill="#efefef">Llama-3.2-3B with 4 ms of GPU time</text>
-  <text x="556" y="168" font-size="13" fill="#efefef">free per frame. Whole-token gating: 0.</text></g>
-  <g class="rise d7"><text x="556" y="190" font-size="12" fill="#9c9c9c">RTX 4070 Laptop, 60 fps CUDA foreground</text></g>
+  <rect width="880" height="230" rx="16" fill="#0b0f14"/>
+  <rect width="880" height="230" rx="16" fill="url(#a)"/>
+  <rect x="0.5" y="0.5" width="879" height="229" rx="15.5" fill="none" stroke="#fff" stroke-opacity="0.09"/>
+  <g clip-path="url(#c)">
+    <circle class="drift1" cx="130" cy="30" r="260" fill="url(#g1)"/>
+    <circle class="drift2" cx="800" cy="230" r="230" fill="url(#g2)"/>
+  </g>
+  <g class="rise d1"><text x="44" y="62" class="mono" font-size="12" fill="#7d8590">arjunpatil0</text></g>
+  <g class="rise d2"><text x="44" y="108" font-size="44" font-weight="700" fill="#f0f3f6" letter-spacing="-1">Arjun</text></g>
+  <g class="rise d3"><text x="44" y="137" font-size="15" fill="#9aa4af">GPU scheduling and LLM inference.</text>
+  <text x="44" y="158" font-size="15" fill="#9aa4af">Final-year B.E., AI &amp; ML.</text></g>
+  <g class="rise d4"><rect x="44" y="180" width="58" height="24" rx="12" fill="#fff" fill-opacity="0.07"/><text x="73.0" y="196" text-anchor="middle" font-size="11.5" fill="#c3cad2">CUDA</text></g><g class="rise d5"><rect x="110" y="180" width="64" height="24" rx="12" fill="#fff" fill-opacity="0.07"/><text x="142.0" y="196" text-anchor="middle" font-size="11.5" fill="#c3cad2">Python</text></g><g class="rise d6"><rect x="182" y="180" width="86" height="24" rx="12" fill="#fff" fill-opacity="0.07"/><text x="225.0" y="196" text-anchor="middle" font-size="11.5" fill="#c3cad2">TypeScript</text></g><g class="rise d7"><rect x="276" y="180" width="80" height="24" rx="12" fill="#fff" fill-opacity="0.07"/><text x="316.0" y="196" text-anchor="middle" font-size="11.5" fill="#c3cad2">Azure</text></g>
+  <line x1="520" y1="44" x2="520" y2="186" stroke="#fff" stroke-opacity="0.1"/>
+  <g class="rise d4"><circle class="pulse" cx="560" cy="58" r="3" fill="#7ee787"/><text x="572" y="62" class="mono" font-size="12" fill="#7d8590">governor</text></g>
+  <g class="rise d5"><text x="554" y="124" font-size="60" font-weight="700" fill="#7ee787" letter-spacing="-2">17.5</text>
+  <text x="672" y="124" font-size="18" fill="#9aa4af">tok/s</text></g>
+  <g class="rise d6"><text x="556" y="152" font-size="13" fill="#c3cad2">Llama-3.2-3B with 4 ms of GPU time</text>
+  <text x="556" y="171" font-size="13" fill="#c3cad2">free per frame. Whole-token gating: 0.</text></g>
+  <g class="rise d7"><text x="556" y="196" font-size="11.5" fill="#7d8590">RTX 4070 Laptop, 60 fps CUDA foreground</text></g>
 </svg>
