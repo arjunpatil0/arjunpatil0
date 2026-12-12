@@ -1,77 +1,118 @@
-<p align="center">
-  <img src="assets/profile-card.svg" alt="Arjun (arjunpatil0). GPU scheduling and LLM inference. governor: 17.5 tokens per second with 4 ms of GPU time free per frame." width="880">
-</p>
-
-I'm a final-year engineering student studying AI and ML. Most of what I build sits between a GPU and something that wants to use it: schedulers, inference, and the benchmarks that show whether they worked.
-
-## Featured work
-
-### governor
-
-<img src="assets/governor.svg" alt="Schematic: a whole-token gate cannot fit a token in the free gap, while a 14-group gate fits small decode pieces into it." width="880">
-
-Shares one laptop GPU between a 60 fps CUDA app and a local LLM by pausing llama.cpp decode between layer groups. When only 4 ms of GPU time is free per frame, a gate that waits for a whole token generates nothing, while the 14-group gate generates 17.5 tok/s on Llama-3.2-3B. The extra late frames it causes (+0.28 pp) are inside the measurement noise. The tables in the README are produced from the logged data by a script that fails when they disagree with it.
-
-This is one machine, a synthetic foreground instead of a game, and 2 to 3 repetitions per cell. The repo lists the other preconditions.
-
+<p align="center">
+
+  <img src="assets/profile-card.svg" alt="Arjun (arjunpatil0). GPU scheduling and LLM inference. governor: 17.5 tokens per second with 4 ms of GPU time free per frame." width="880">
+
+</p>
+
+
+
+I'm a final-year engineering student studying AI and ML. I build software that helps AI models run well on the hardware people actually have, mostly by sharing a graphics card (GPU) fairly between jobs, and I measure carefully whether each idea worked.
+
+
+
+## Featured work
+
+
+
+### governor
+
+
+
+<img src="assets/governor.svg" alt="Schematic: a whole-token gate cannot fit a token in the free gap, while a 14-group gate fits small decode pieces into it." width="880">
+
+
+
+**The problem:** a local AI model and a game (or any app that redraws the screen 60 times a second) both want the same laptop GPU. The app needs it in short bursts, and the AI model normally needs one long uninterrupted stretch, so either the app stutters or the model never gets a turn.
+
+**What I built:** a way to pause the AI model in small steps, so it can use the short gaps between the app's frames.
+
+**Result:** when only 4 ms of each 16.7 ms frame was free, the standard approach produced no text at all. Mine produced 17.5 tokens a second (a token is roughly a short word). The app missed slightly more frames (+0.28 percentage points), which is within the measurement noise. Every number in the repo's README is generated from the saved experiment logs by a script that fails if they disagree.
+
+**Limits:** one laptop, a test program standing in for a real game, and 2 to 3 runs per setting.
+
 <details>
 <summary>Numbers behind the figure</summary>
 
-| Free GPU time per frame | Whole-token gate | 14-group gate | Late frames added by the 14-group gate |
+| Free GPU time per frame | Standard approach (tokens/s) | Mine, paused in small steps (tokens/s) | Extra missed frames (percentage points) |
 |---|---|---|---|
-| 9.7 ms | 21.9 tok/s | 48.2 tok/s | +0.00 pp |
-| 4.0 ms | 0.0 tok/s | 17.5 tok/s | +0.28 pp |
-| 2.0 ms | 0.0 tok/s | 7.2 tok/s | +1.71 pp |
+| 9.7 ms | 21.9 | 48.2 | +0.00 |
+| 4.0 ms | 0.0 | 17.5 | +0.28 |
+| 2.0 ms | 0.0 | 7.2 | +1.71 |
 
-Llama-3.2-3B, RTX 4070 Laptop, 60 fps CUDA foreground. From the generated tables in the governor README.
+Model: Llama-3.2-3B. GPU: RTX 4070 Laptop, with a 60 frames-per-second test app running. From the generated tables in the governor README.
 
 </details>
 
-[Repo](https://github.com/arjunpatil0/governor) · [Low-slack runs](https://github.com/arjunpatil0/governor/blob/master/docs/V2_SPRINT4_LOW_SLACK.md)
-
-### Adaptive GPU chunking
-
-<img src="assets/chunking.svg" alt="Bar chart: adaptive chunking took 11,823 ms, static matched 7,670 ms, inverted adaptive 4,951 ms, one large static batch 2,757 ms." width="880">
-
-A test of whether adaptive chunk sizes speed up irregular CUDA workloads. They didn't. On the workload where variance ramps up, the adaptive scheduler took 11,823 ms against 2,757 ms for one large static batch. Each kernel launch has a fixed cost on this setup, and shrinking batches means more launches. Reversing the policy got most of the time back. The pass criteria were written down before the runs, and the adaptive scheduler failed them.
-
+[Repo](https://github.com/arjunpatil0/governor) · [Low-slack runs](https://github.com/arjunpatil0/governor/blob/master/docs/V2_SPRINT4_LOW_SLACK.md)
+
+
+
+### Adaptive GPU chunking
+
+
+
+<img src="assets/chunking.svg" alt="Bar chart: adaptive chunking took 11,823 ms, static matched 7,670 ms, inverted adaptive 4,951 ms, one large static batch 2,757 ms." width="880">
+
+
+
+I tested whether splitting GPU work into smaller, adaptive pieces would speed up work that gets more uneven over time. It didn't. The adaptive version took 11,823 ms, against 2,757 ms for one large batch (about 4.3 times slower), because every extra GPU call carries a fixed cost on this setup. I wrote the pass criteria down before running it, and it failed them, so I published it as a negative result.
+
 <details>
 <summary>Numbers behind the chart</summary>
 
-| Strategy | Total time, variance-ramp workload |
+| Strategy | Total time, work that gets more uneven |
 |---|---|
-| adaptive | 11,823 ms |
-| static, matched chunk | 7,670 ms |
-| inverted adaptive | 4,951 ms |
-| static, one large batch | 2,757 ms |
+| adaptive batches (mine) | 11,823 ms |
+| fixed batch size, matched | 7,670 ms |
+| adaptive, reversed | 4,951 ms |
+| one large batch | 2,757 ms |
 
 20 repetitions per experiment, RTX 4070, p = 0.0001 between arms.
 
 </details>
 
-[Repo](https://github.com/arjunpatil0/variance-aware-adaptive-gpu-chunking-v2) · [Experiments](https://github.com/arjunpatil0/variance-aware-adaptive-gpu-chunking-v2/tree/main/experiments/variance_adaptive_v2)
-
-### predictive-maintenance-iot
-
-<img src="assets/pipeline.svg" alt="Pipeline: simulator, IoT Hub, Azure Functions with failure-risk and remaining-life models, Cosmos DB, then a REST API and React dashboard." width="880">
-
-A small Azure pipeline for machine health. A simulator sends temperature, vibration and RPM readings through IoT Hub. Azure Functions score each reading with a 30-day failure-risk model and a remaining-useful-life model, and the results go to Cosmos DB, where a REST API and a React dashboard read them.
-
-[Repo](https://github.com/arjunpatil0/predictive-maintenance-iot)
-
-### bedrock
-
-<img src="assets/bedrock.svg" alt="Example: bedrock walks 'build the tool' down to three assumptions and flags 'people want it' as the weakest, with a cheap check." width="880">
-
-A Claude Code skill I wrote. You give it a claim or a decision and it asks what would have to be true, one level at a time, until it reaches something it can't justify further. Then it lists the weakest assumptions and the cheapest way to test each.
-
-[Repo](https://github.com/arjunpatil0/bedrock)
-
-## Activity
-
-<img src="assets/city.svg" alt="An isometric city built from my contribution calendar: each day of the last year is a building, taller for more contributions." width="880">
-
-Each building is one day of the last year, and taller means more contributions. It's drawn straight from my GitHub contribution calendar by [a short script](scripts/city.py) in this repo, so it reflects what happened and not a picture I made by hand.
+[Repo](https://github.com/arjunpatil0/variance-aware-adaptive-gpu-chunking-v2) · [Experiments](https://github.com/arjunpatil0/variance-aware-adaptive-gpu-chunking-v2/tree/main/experiments/variance_adaptive_v2)
+
+
+
+### predictive-maintenance-iot
+
+
+
+<img src="assets/pipeline.svg" alt="Pipeline: simulator, IoT Hub, Azure Functions with failure-risk and remaining-life models, Cosmos DB, then a REST API and a web dashboard." width="880">
+
+
+
+A small cloud system on Azure that watches machine sensors and predicts which machines are about to fail. Simulated sensors send temperature, vibration and speed readings to Azure. For each reading, a model estimates the 30-day failure risk and another estimates how much useful life remains. The results are stored in a database and shown on a web dashboard. The data is synthetic, so I make no accuracy claim.
+
+[Repo](https://github.com/arjunpatil0/predictive-maintenance-iot)
+
+
+
+### bedrock
+
+
+
+<img src="assets/bedrock.svg" alt="Example: bedrock walks 'build the tool' down to three assumptions and flags 'people want it' as the weakest, with a cheap check." width="880">
+
+
+
+A tool I wrote for Claude Code, an AI coding assistant. You give it a belief or a plan, such as "I should build X". It lists what would have to be true for that to hold, flags the weakest assumptions, and suggests the cheapest way to check each one.
+
+[Repo](https://github.com/arjunpatil0/bedrock)
+
+
+
+## Activity
+
+
+
+<img src="assets/city.svg" alt="An isometric city built from my contribution calendar: each day of the last year is a building, taller for more contributions." width="880">
+
+
+
+Each building is one day of the last year, and taller means more contributions. It's drawn straight from my GitHub contribution calendar by [a short script](scripts/city.py) in this repo, so it reflects what happened and not a picture I made by hand.
+
 
 ## Currently
 
