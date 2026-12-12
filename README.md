@@ -47,6 +47,18 @@ Model: Llama-3.2-3B. GPU: RTX 4070 Laptop, with a 60 frames-per-second test app 
 
 
 
+### Reproducible LLM inference on CPUs
+
+<img src="assets/inference.svg" alt="Schematic: the same prompt run with 1, 4 and 16 threads. The usual approach can give different outputs, while the reproducible engine gives identical outputs." width="880">
+
+The goal: the same prompt gives the same answer on a CPU, however many threads it runs on. I'm writing this up as a paper, so the details will follow after submission.
+
+### BovineGuard
+
+<img src="assets/bovine.svg" alt="Schematic: camera video goes through detecting each cow, following it, telling cows apart, and flagging distress." width="880">
+
+A computer-vision research prototype that watches a barn camera, follows individual cows and flags signs of distress.
+
 ### Adaptive GPU chunking
 
 
