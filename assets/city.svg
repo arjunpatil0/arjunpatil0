@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" role="img" aria-labelledby="t d">
-<title id="t">Contribution city: 761 contributions in the last year</title>
-<desc id="d">Isometric skyline of the last year of GitHub contributions, 761 on 28 active days. Each day is a building, taller for more contributions, with weeks running left to right.</desc>
+<title id="t">Contribution city: 775 contributions in the last year</title>
+<desc id="d">Isometric skyline of the last year of GitHub contributions, 775 on 29 active days. Each day is a building, taller for more contributions, with weeks running left to right.</desc>
 <defs><filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="46"/></filter>
 <clipPath id="cl"><rect width="880" height="400" rx="18"/></clipPath>
 <linearGradient id="hl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".15"/><stop offset=".25" stop-color="#fff" stop-opacity=".02"/></linearGradient>
@@ -12,7 +12,7 @@
 <rect width="880" height="400" rx="18" fill="#0b0d17"/>
 <g clip-path="url(#cl)"><g filter="url(#bl)"><ellipse class="a1" cx="170" cy="40" rx="240" ry="100" fill="#2dd4bf" fill-opacity=".26"/><ellipse class="a2" cx="740" cy="400" rx="270" ry="120" fill="#6366f1" fill-opacity=".34"/></g></g>
 <rect width="880" height="400" rx="18" fill="url(#hl)"/><rect x=".5" y=".5" width="879" height="399" rx="17.5" fill="none" stroke="#fff" stroke-opacity=".14"/>
-<text class="mono" x="44" y="42" font-size="12" fill="#aab2c8">761 contributions in the last year, 28 active days</text>
+<text class="mono" x="44" y="42" font-size="12" fill="#aab2c8">775 contributions in the last year, 29 active days</text>
 <g transform="translate(86.8,75.6) scale(1.0977)">
 <polygon points="0.0,-1.5 10.4,1.1 5.2,8.3 -5.2,5.7" fill="#1a1e30"/>
 <polygon points="-6.5,7.5 3.9,10.1 -1.3,17.3 -11.7,14.7" fill="#1a1e30"/>
@@ -379,8 +379,9 @@
 <polygon points="630.5,206.7 640.9,209.3 635.7,216.5 625.3,213.9" fill="#1a1e30"/>
 <g class="r" style="animation-delay:1.02s;transform-origin:629.2px 227.0px"><polygon points="618.8,206.4 629.2,208.9 629.2,227.0 618.8,224.4" fill="#0b5a54"/><polygon points="634.4,201.7 629.2,208.9 629.2,227.0 634.4,219.8" fill="#083f3b"/><polygon points="624.0,199.2 634.4,201.7 629.2,208.9 618.8,206.4" fill="#0f766e"/></g>
 <g class="r" style="animation-delay:1.04s;transform-origin:681.2px 176.2px"><polygon points="670.8,158.6 681.2,161.2 681.2,176.2 670.8,173.6" fill="#0b5a54"/><polygon points="686.4,154.0 681.2,161.2 681.2,176.2 686.4,169.0" fill="#083f3b"/><polygon points="676.0,151.4 686.4,154.0 681.2,161.2 670.8,158.6" fill="#0f766e"/></g>
+<g class="r" style="animation-delay:1.04s;transform-origin:674.7px 185.2px"><polygon points="664.3,161.4 674.7,164.0 674.7,185.2 664.3,182.6" fill="#0b5a54"/><polygon points="679.9,156.8 674.7,164.0 674.7,185.2 679.9,178.0" fill="#083f3b"/><polygon points="669.5,154.2 679.9,156.8 674.7,164.0 664.3,161.4" fill="#0f766e"/></g>
 <text class="mono" x="-50.1" y="69.3" font-size="10.9" fill="#8b93ab">Dec</text><text class="mono" x="-11.1" y="78.9" font-size="10.9" fill="#8b93ab">Jan</text><text class="mono" x="40.9" y="91.7" font-size="10.9" fill="#8b93ab">Feb</text><text class="mono" x="92.9" y="104.5" font-size="10.9" fill="#8b93ab">Mar</text><text class="mono" x="157.9" y="120.5" font-size="10.9" fill="#8b93ab">Apr</text><text class="mono" x="209.9" y="133.3" font-size="10.9" fill="#8b93ab">May</text><text class="mono" x="274.9" y="149.3" font-size="10.9" fill="#8b93ab">Jun</text><text class="mono" x="326.9" y="162.1" font-size="10.9" fill="#8b93ab">Jul</text><text class="mono" x="378.9" y="174.9" font-size="10.9" fill="#8b93ab">Aug</text><text class="mono" x="443.9" y="190.9" font-size="10.9" fill="#8b93ab">Sep</text><text class="mono" x="495.9" y="203.7" font-size="10.9" fill="#8b93ab">Oct</text><text class="mono" x="548.0" y="216.5" font-size="10.9" fill="#8b93ab">Nov</text><text class="mono" x="613.0" y="232.5" font-size="10.9" fill="#8b93ab">Dec</text>
 </g>
-<text class="mono" x="44" y="376" font-size="12" fill="#8b93ab">updated 2026-12-13</text>
+<text class="mono" x="44" y="376" font-size="12" fill="#8b93ab">updated 2026-12-14</text>
 <text x="726" y="376" text-anchor="end" font-size="12" fill="#8b93ab">fewer</text><rect x="736" y="366" width="10" height="10" rx="2" fill="#1a1e30"/><rect x="750" y="366" width="10" height="10" rx="2" fill="#0f766e"/><rect x="764" y="366" width="10" height="10" rx="2" fill="#14b8a6"/><rect x="778" y="366" width="10" height="10" rx="2" fill="#2dd4bf"/><rect x="792" y="366" width="10" height="10" rx="2" fill="#99f6e4"/><text x="812" y="376" font-size="12" fill="#8b93ab">more</text>
 </svg>
